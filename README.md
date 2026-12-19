@@ -2,7 +2,7 @@
 
 <img src="docs/screenshots/app-icon.png" alt="Bill Splitter icon" width="96" align="right">
 
-An Android app to split a restaurant bill among friends. Register who is at the table, add the shared and the individual expenses, and the app shows how much each person pays.
+An Android app to split a bill among friends. Register who is taking part, add the shared and the individual expenses, and the app shows how much each person pays.
 
 Built as the final assignment of the **Applied Android** postgraduate course (UTFPR) — *Life Cycle, SQLite and Lists*. It is written in **Kotlin** with **XML layouts**, **ViewBinding** and a local **SQLite** database.
 
