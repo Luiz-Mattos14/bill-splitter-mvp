@@ -2,7 +2,11 @@
     <string name="app_name">Rateio de Contas</string>
 
     <!-- Main menu -->
+    <string name="menu_subtitle">Divida a conta sem confusão</string>
     <string name="menu_register_person">Cadastro de Pessoas</string>
+    <string name="menu_register_person_desc">Adicione quem vai dividir a conta</string>
     <string name="menu_add_expense">Lançar Despesas</string>
+    <string name="menu_add_expense_desc">Registre gastos da mesa ou individuais</string>
     <string name="menu_split_bill">Ratear Conta</string>
+    <string name="menu_split_bill_desc">Veja quanto cada pessoa vai pagar</string>
 </resources>
