@@ -1,4 +1,4 @@
-package br.edu.utfpr.bill_splitter_mvp.ui
+package br.edu.utfpr.bill_splitter_mvp.ui.adapter
 
 import android.content.Context
 import android.graphics.Typeface
@@ -15,11 +15,23 @@ import com.google.android.material.color.MaterialColors
 
 /**
  * Adapter of the name suggestions: person icon and the typed part in bold, in the primary color.
- * [typed] gives what is in the field now (the filtering itself is done by the ArrayAdapter).
+ * The filtering itself is done by the ArrayAdapter.
+ *
+ * @param context screen that shows the suggestions
+ * @param names name history to suggest from
+ * @property typed gives what is in the name field right now
  */
 class SuggestionAdapter(context: Context, names: List<String>, private val typed: () -> String) :
     ArrayAdapter<String>(context, R.layout.list_element_suggestion, R.id.tvNameListElementSuggestion, names) {
 
+    /**
+     * Builds one suggestion: person icon and the typed part in bold, in the primary color.
+     *
+     * @param position index of the suggestion
+     * @param convertView recycled row, or null
+     * @param parent the list that will hold the row
+     * @return the row view
+     */
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = super.getView( position, convertView, parent )
 
@@ -46,6 +58,13 @@ class SuggestionAdapter(context: Context, names: List<String>, private val typed
         return view
     }
 
+    /**
+     * Finds where the typed text appears: at the start of the name or of a later word ("da" in "Maria da Silva").
+     *
+     * @param name suggested name
+     * @param query what the user typed
+     * @return index where the match starts, or -1 if there is none
+     */
     private fun matchStart(name: String, query: String): Int {
         if ( query.isEmpty() ) return -1
         if ( name.startsWith( query, ignoreCase = true ) ) return 0

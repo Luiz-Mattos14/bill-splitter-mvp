@@ -5,11 +5,10 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import br.edu.utfpr.bill_splitter_mvp.R
 import br.edu.utfpr.bill_splitter_mvp.data.DatabaseHandler
 import br.edu.utfpr.bill_splitter_mvp.databinding.ActivityAddExpenseBinding
+import br.edu.utfpr.bill_splitter_mvp.ui.adapter.ExpenseAdapter
 import br.edu.utfpr.bill_splitter_mvp.model.Expense
 import br.edu.utfpr.bill_splitter_mvp.model.Money
 
@@ -20,19 +19,19 @@ class AddExpenseActivity : AppCompatActivity() {
     private lateinit var database : DatabaseHandler
     private lateinit var adapter : ExpenseAdapter
 
+    /**
+     * Inflates the screen, applies the window insets, gets the database and creates the list adapter.
+     *
+     * @param savedInstanceState state saved by the system, not used here
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding = ActivityAddExpenseBinding.inflate( layoutInflater )
         setContentView( binding.root )
 
-        // keeps the content out of the status and navigation bars and above the keyboard
-        ViewCompat.setOnApplyWindowInsetsListener( binding.main ) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, maxOf(systemBars.bottom, keyboard.bottom))
-            insets
-        }
+        // keeps the content out of the system bars and above the keyboard
+        binding.main.applySystemBarsPadding( includeKeyboard = true )
 
         database = DatabaseHandler.getInstance( this )
         adapter = ExpenseAdapter( this, mutableListOf() )
@@ -42,12 +41,18 @@ class AddExpenseActivity : AppCompatActivity() {
         updatePayerState()
     }
 
+    /**
+     * Reloads the payers and the launched expenses every time the screen comes back.
+     */
     override fun onStart() {
         super.onStart()
         loadPayers()
         loadExpenses()
     }
 
+    /**
+     * Wires the back arrow, the Shared Expense box and the Add Expense button.
+     */
     private fun setButtonListener() {
 
         binding.btBack.setOnClickListener {
@@ -64,13 +69,18 @@ class AddExpenseActivity : AppCompatActivity() {
 
     }
 
-    // a shared expense has no payer: the Spinner is disabled while the box is checked
+    /**
+     * A shared expense has no payer: the Spinner is disabled while the box is checked.
+     */
     private fun updatePayerState() {
         val shared = binding.cbShared.isChecked
         binding.spPayer.isEnabled = !shared
         binding.spPayer.alpha = if ( shared ) 0.5f else 1f
     }
 
+    /**
+     * Validates the amount and saves the expense. Without a valid amount or without people it only shows a message.
+     */
     private fun btAddExpenseOnClick() {
         val amount = Money.parse( binding.etAmount.text.toString() )
 
@@ -99,13 +109,17 @@ class AddExpenseActivity : AppCompatActivity() {
         loadExpenses()
     }
 
-    // the Spinner lists the people of the split
+    /**
+     * Fills the Spinner with the people of the split.
+     */
     private fun loadPayers() {
         val names = database.getSplitParticipants().map { it.name }
         binding.spPayer.adapter = ArrayAdapter( this, android.R.layout.simple_spinner_dropdown_item, names )
     }
 
-    // reloads the list and the counter from the database
+    /**
+     * Reloads the expenses list and the counter from the database.
+     */
     private fun loadExpenses() {
         val expenses = database.getExpenses()
 

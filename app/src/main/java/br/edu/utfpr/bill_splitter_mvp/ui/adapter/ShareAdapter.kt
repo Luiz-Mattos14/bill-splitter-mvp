@@ -1,4 +1,4 @@
-package br.edu.utfpr.bill_splitter_mvp.ui
+package br.edu.utfpr.bill_splitter_mvp.ui.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
@@ -11,10 +11,23 @@ import br.edu.utfpr.bill_splitter_mvp.model.Money
 import br.edu.utfpr.bill_splitter_mvp.model.Share
 import com.google.android.material.color.MaterialColors
 
-/** Adapter of the split list: one list_element_share.xml row per person. */
+/**
+ * Adapter of the split list: one list_element_share.xml row per person.
+ *
+ * @param context screen that shows the list
+ * @param shares how much each person pays
+ */
 class ShareAdapter(context: Context, shares: MutableList<Share>) :
     ArrayAdapter<Share>(context, 0, shares) {
 
+    /**
+     * Builds one row: initials, name, amount and, for who has individual expenses, the amber highlight.
+     *
+     * @param position index of the person in the list
+     * @param convertView recycled row, or null
+     * @param parent the list that will hold the row
+     * @return the row view
+     */
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         // reuses the recycled row when there is one
         val binding = if (convertView != null) ListElementShareBinding.bind( convertView )
@@ -42,5 +55,18 @@ class ShareAdapter(context: Context, shares: MutableList<Share>) :
         binding.tvIncludesListElementShare.text = context.getString( R.string.split_includes, Money.format( share.individual ) )
 
         return root
+    }
+
+    /**
+     * First letter of the first and of the last word, for example "Maria da Silva" -> "MS".
+     *
+     * @param name person name
+     * @return up to two uppercase letters
+     */
+    private fun initialsOf(name: String): String {
+        val words = name.trim().split( Regex( "\\s+" ) )
+        val first = words.first().take( 1 )
+        val last = if ( words.size > 1 ) words.last().take( 1 ) else ""
+        return ( first + last ).uppercase()
     }
 }

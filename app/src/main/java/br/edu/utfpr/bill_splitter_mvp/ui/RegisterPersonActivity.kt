@@ -4,11 +4,11 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import br.edu.utfpr.bill_splitter_mvp.R
 import br.edu.utfpr.bill_splitter_mvp.data.DatabaseHandler
 import br.edu.utfpr.bill_splitter_mvp.databinding.ActivityRegisterPersonBinding
+import br.edu.utfpr.bill_splitter_mvp.ui.adapter.PersonAdapter
+import br.edu.utfpr.bill_splitter_mvp.ui.adapter.SuggestionAdapter
 import br.edu.utfpr.bill_splitter_mvp.model.Person
 
 /** Register person (Q2): saves the name in the history and in the split. */
@@ -18,19 +18,19 @@ class RegisterPersonActivity : AppCompatActivity() {
     private lateinit var database : DatabaseHandler
     private lateinit var adapter : PersonAdapter
 
+    /**
+     * Inflates the screen, applies the window insets, gets the database and creates the list adapter.
+     *
+     * @param savedInstanceState state saved by the system, not used here
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding = ActivityRegisterPersonBinding.inflate( layoutInflater )
         setContentView( binding.root )
 
-        // keeps the content out of the status and navigation bars and above the keyboard
-        ViewCompat.setOnApplyWindowInsetsListener( binding.main ) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, maxOf(systemBars.bottom, keyboard.bottom))
-            insets
-        }
+        // keeps the content out of the system bars and above the keyboard
+        binding.main.applySystemBarsPadding( includeKeyboard = true )
 
         database = DatabaseHandler.getInstance( this )
         adapter = PersonAdapter( this, mutableListOf() )
@@ -39,12 +39,18 @@ class RegisterPersonActivity : AppCompatActivity() {
         setButtonListener()
     }
 
+    /**
+     * Reloads the participants and the name suggestions every time the screen comes back.
+     */
     override fun onStart() {
         super.onStart()
         loadParticipants()
         loadSuggestions()
     }
 
+    /**
+     * Wires the back arrow and the Register button.
+     */
     private fun setButtonListener() {
 
         binding.btBack.setOnClickListener {
@@ -57,6 +63,9 @@ class RegisterPersonActivity : AppCompatActivity() {
 
     }
 
+    /**
+     * Validates the typed name and saves the person. An empty name or a person already in the split only shows a message.
+     */
     private fun btRegisterOnClick() {
         val name = binding.acName.text.toString().trim()
 
@@ -77,7 +86,9 @@ class RegisterPersonActivity : AppCompatActivity() {
         loadSuggestions()
     }
 
-    // name history (todasAsPessoas) as suggestions for the field
+    /**
+     * Fills the name field with the name history as suggestions.
+     */
     private fun loadSuggestions() {
         val names = database.getAllPeople().map { it.name }
         binding.acName.setAdapter(
@@ -85,7 +96,9 @@ class RegisterPersonActivity : AppCompatActivity() {
         )
     }
 
-    // reloads the list and the counter from the database
+    /**
+     * Reloads the participants list and the counter from the database.
+     */
     private fun loadParticipants() {
         val participants : List<Person> = database.getSplitParticipants()
 

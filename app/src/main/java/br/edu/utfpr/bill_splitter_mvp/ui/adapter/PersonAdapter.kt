@@ -1,4 +1,4 @@
-package br.edu.utfpr.bill_splitter_mvp.ui
+package br.edu.utfpr.bill_splitter_mvp.ui.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
@@ -10,10 +10,23 @@ import br.edu.utfpr.bill_splitter_mvp.databinding.ListElementBinding
 import br.edu.utfpr.bill_splitter_mvp.model.Person
 import com.google.android.material.color.MaterialColors
 
-/** Adapter of the participants list: one list_element.xml row per person. */
+/**
+ * Adapter of the participants list: one list_element.xml row per person.
+ *
+ * @param context screen that shows the list
+ * @param people people to show
+ */
 class PersonAdapter(context: Context, people: MutableList<Person>) :
     ArrayAdapter<Person>(context, 0, people) {
 
+    /**
+     * Builds one row: user icon and name, with the avatar alternating between teal and amber.
+     *
+     * @param position index of the person in the list
+     * @param convertView recycled row, or null
+     * @param parent the list that will hold the row
+     * @return the row view
+     */
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         // reuses the recycled row when there is one
         val binding = if (convertView != null) ListElementBinding.bind( convertView )

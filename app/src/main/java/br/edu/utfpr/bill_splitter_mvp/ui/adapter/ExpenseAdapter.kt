@@ -1,4 +1,4 @@
-package br.edu.utfpr.bill_splitter_mvp.ui
+package br.edu.utfpr.bill_splitter_mvp.ui.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
@@ -11,10 +11,23 @@ import br.edu.utfpr.bill_splitter_mvp.model.Expense
 import br.edu.utfpr.bill_splitter_mvp.model.Money
 import com.google.android.material.color.MaterialColors
 
-/** Adapter of the launched expenses list: one list_element_expense.xml row per expense. */
+/**
+ * Adapter of the launched expenses list: one list_element_expense.xml row per expense.
+ *
+ * @param context screen that shows the list
+ * @param expenses expenses to show
+ */
 class ExpenseAdapter(context: Context, expenses: MutableList<Expense>) :
     ArrayAdapter<Expense>(context, 0, expenses) {
 
+    /**
+     * Builds one row: shared expenses show the people icon, individual ones show the payer in the secondary color.
+     *
+     * @param position index of the expense in the list
+     * @param convertView recycled row, or null
+     * @param parent the list that will hold the row
+     * @return the row view
+     */
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         // reuses the recycled row when there is one
         val binding = if (convertView != null) ListElementExpenseBinding.bind( convertView )
