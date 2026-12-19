@@ -1,6 +1,7 @@
 package br.edu.utfpr.bill_splitter_mvp.ui
 
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -24,10 +25,11 @@ class RegisterPersonActivity : AppCompatActivity() {
         binding = ActivityRegisterPersonBinding.inflate( layoutInflater )
         setContentView( binding.root )
 
-        // keeps the content out of the status and navigation bars
+        // keeps the content out of the status and navigation bars and above the keyboard
         ViewCompat.setOnApplyWindowInsetsListener( binding.main ) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, maxOf(systemBars.bottom, keyboard.bottom))
             insets
         }
 
@@ -41,6 +43,7 @@ class RegisterPersonActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         loadParticipants()
+        loadSuggestions()
     }
 
     private fun setButtonListener() {
@@ -72,6 +75,15 @@ class RegisterPersonActivity : AppCompatActivity() {
         Toast.makeText( this, getString( R.string.person_registered, name ), Toast.LENGTH_SHORT ).show()
         binding.acName.text.clear()
         loadParticipants()
+        loadSuggestions()
+    }
+
+    // name history (todasAsPessoas) as suggestions for the field
+    private fun loadSuggestions() {
+        val names = database.getAllPeople().map { it.name }
+        binding.acName.setAdapter(
+            ArrayAdapter( this, android.R.layout.simple_dropdown_item_1line, names )
+        )
     }
 
     // reloads the list and the counter from the database
