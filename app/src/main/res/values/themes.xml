@@ -23,6 +23,16 @@
         <item name="colorSurfaceContainerHigh">@color/light_surface_container_high</item>
         <item name="colorSurfaceContainerHighest">@color/light_surface_container_highest</item>
         <item name="colorOutline">@color/light_outline</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="fontFamily">@font/instrument_sans</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.App.HeadlineMedium</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.App.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.App.TitleMedium</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.App.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.App.BodyMedium</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.App.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.App.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.App.LabelSmall</item>
         <item name="materialButtonStyle">@style/Widget.BillSplitter.Button</item>
         <item name="colorOutlineVariant">@color/light_outline_variant</item>
     </style>
