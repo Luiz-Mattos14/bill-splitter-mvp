@@ -1,3 +1,8 @@
 <resources>
-    <string name="app_name">bill-splitter-mvp</string>
+    <string name="app_name">Rateio de Contas</string>
+
+    <!-- Main menu -->
+    <string name="menu_register_person">Cadastro de Pessoas</string>
+    <string name="menu_add_expense">Lançar Despesas</string>
+    <string name="menu_split_bill">Ratear Conta</string>
 </resources>
