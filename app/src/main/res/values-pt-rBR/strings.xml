@@ -49,6 +49,11 @@
     <string name="split_title">Quanto cada um paga</string>
     <string name="split_includes">inclui despesas individuais %1$s</string>
     <string name="split_no_expenses">Lance despesas para ratear a conta</string>
+    <string name="new_bill">Nova Conta</string>
+    <string name="new_bill_confirm_title">Começar uma nova conta?</string>
+    <string name="new_bill_confirm_message">Isso remove todas as pessoas do rateio e todas as despesas. Os nomes salvos continuam aparecendo como sugestões.</string>
+    <string name="cancel">Cancelar</string>
+    <string name="new_bill_started">Nova conta iniciada</string>
     <plurals name="split_shared_info">
         <item quantity="one">Compartilhado: %1$s ÷ %2$d pessoa = %3$s cada</item>
         <item quantity="many">Compartilhado: %1$s ÷ %2$d de pessoas = %3$s cada</item>

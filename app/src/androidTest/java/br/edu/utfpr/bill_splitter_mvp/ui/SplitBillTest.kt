@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility
@@ -18,6 +19,8 @@ import br.edu.utfpr.bill_splitter_mvp.data.DatabaseHandler
 import br.edu.utfpr.bill_splitter_mvp.model.Expense
 import br.edu.utfpr.bill_splitter_mvp.model.Money
 import org.hamcrest.Matchers.allOf
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -102,6 +105,44 @@ class SplitBillTest {
         ActivityScenario.launch( SplitBillActivity::class.java ).use {
             onView( withId( R.id.tvEmpty ) ).check( matches( withText( R.string.split_no_expenses ) ) )
             onView( withId( R.id.lvSplit ) ).check( matches( withEffectiveVisibility( Visibility.GONE ) ) )
+        }
+    }
+
+    @Test
+    fun newBill_buttonIsHiddenWhenThereIsNothingToClear() {
+        ActivityScenario.launch( SplitBillActivity::class.java ).use {
+            onView( withId( R.id.btNewBill ) ).check( matches( withEffectiveVisibility( Visibility.GONE ) ) )
+        }
+    }
+
+    @Test
+    fun newBill_cancelKeepsEverything() {
+        fillExampleBill()
+
+        ActivityScenario.launch( SplitBillActivity::class.java ).use {
+            onView( withId( R.id.btNewBill ) ).perform( click() )
+            onView( withText( R.string.cancel ) ).inRoot( isDialog() ).perform( click() )
+
+            assertEquals( 3, database.getSplitParticipants().size )
+            assertEquals( 3, database.getExpenses().size )
+            onView( withId( R.id.tvTotal ) ).check( matches( isDisplayed() ) )
+        }
+    }
+
+    @Test
+    fun newBill_confirmClearsTheBillButKeepsTheNameHistory() {
+        fillExampleBill()
+
+        ActivityScenario.launch( SplitBillActivity::class.java ).use {
+            onView( withId( R.id.btNewBill ) ).perform( click() )
+            onView( withText( R.string.new_bill ) ).inRoot( isDialog() ).perform( click() )
+
+            assertTrue( database.getSplitParticipants().isEmpty() )
+            assertTrue( database.getExpenses().isEmpty() )
+            assertTrue( database.getAllPeople().any { it.name == "Maria da Silva" } )
+
+            onView( withId( R.id.tvEmpty ) ).check( matches( withText( R.string.register_people_first ) ) )
+            onView( withId( R.id.btNewBill ) ).check( matches( withEffectiveVisibility( Visibility.GONE ) ) )
         }
     }
 }

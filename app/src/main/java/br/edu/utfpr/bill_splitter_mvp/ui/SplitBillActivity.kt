@@ -2,6 +2,7 @@ package br.edu.utfpr.bill_splitter_mvp.ui
 
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -11,6 +12,7 @@ import br.edu.utfpr.bill_splitter_mvp.data.DatabaseHandler
 import br.edu.utfpr.bill_splitter_mvp.databinding.ActivitySplitBillBinding
 import br.edu.utfpr.bill_splitter_mvp.model.BillSplitter
 import br.edu.utfpr.bill_splitter_mvp.model.Money
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /** Split the bill (Q4): how much each person pays. */
 class SplitBillActivity : AppCompatActivity() {
@@ -50,12 +52,33 @@ class SplitBillActivity : AppCompatActivity() {
             finish()
         }
 
+        binding.btNewBill.setOnClickListener {
+            btNewBillOnClick()
+        }
+
+    }
+
+    // asks before erasing: the people and the expenses cannot be recovered
+    private fun btNewBillOnClick() {
+        MaterialAlertDialogBuilder( this )
+            .setTitle( R.string.new_bill_confirm_title )
+            .setMessage( R.string.new_bill_confirm_message )
+            .setNegativeButton( R.string.cancel, null )
+            .setPositiveButton( R.string.new_bill ) { _, _ ->
+                database.clearBill()   // the name history is kept (suggestions)
+                Toast.makeText( this, R.string.new_bill_started, Toast.LENGTH_SHORT ).show()
+                showSplit()
+            }
+            .show()
     }
 
     // calculates the split with what is in the database and fills the screen
     private fun showSplit() {
         val participants = database.getSplitParticipants()
         val expenses = database.getExpenses()
+
+        // nothing to clear when the bill is already empty
+        binding.btNewBill.visibility = if ( participants.isEmpty() && expenses.isEmpty() ) View.GONE else View.VISIBLE
 
         // nothing to split yet: only a hint is shown
         if ( participants.isEmpty() || expenses.isEmpty() ) {

@@ -143,11 +143,25 @@
         android:paddingEnd="20dp"
         android:paddingBottom="16dp"
         android:scrollbars="none"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btNewBill"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvSplitTitle"
         tools:listitem="@layout/list_element_share" />
+
+    <!-- Clears the people and the expenses to start another bill (asks before) -->
+    <Button
+        android:id="@+id/btNewBill"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/new_bill"
+        app:icon="@drawable/ic_delete_sweep"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <!-- Shown instead of the card and the list when there is nothing to split -->
     <TextView

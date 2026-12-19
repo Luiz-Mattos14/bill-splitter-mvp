@@ -49,6 +49,11 @@
     <string name="split_title">What each one pays</string>
     <string name="split_includes">includes individual expenses %1$s</string>
     <string name="split_no_expenses">Add expenses to split the bill</string>
+    <string name="new_bill">New Bill</string>
+    <string name="new_bill_confirm_title">Start a new bill?</string>
+    <string name="new_bill_confirm_message">This removes everyone in the split and all the expenses. The saved names keep appearing as suggestions.</string>
+    <string name="cancel">Cancel</string>
+    <string name="new_bill_started">New bill started</string>
     <plurals name="split_shared_info">
         <item quantity="one">Shared: %1$s ÷ %2$d person = %3$s each</item>
         <item quantity="other">Shared: %1$s ÷ %2$d people = %3$s each</item>
