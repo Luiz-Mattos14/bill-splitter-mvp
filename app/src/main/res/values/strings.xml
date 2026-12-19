@@ -16,6 +16,13 @@
     <string name="enter_the_name">Enter the name</string>
     <string name="register">Register</string>
     <string name="participants_title">Split participants:</string>
+    <string name="name_required">Enter a name</string>
+    <string name="person_already_added">%1$s is already in the split</string>
+    <string name="person_registered">%1$s added</string>
     <string name="participants_count_zero">0 people</string>
+    <plurals name="participants_count">
+        <item quantity="one">%d person</item>
+        <item quantity="other">%d people</item>
+    </plurals>
     <string name="back">Back</string>
 </resources>

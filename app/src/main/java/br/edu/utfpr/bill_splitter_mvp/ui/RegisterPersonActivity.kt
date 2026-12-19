@@ -1,16 +1,22 @@
 package br.edu.utfpr.bill_splitter_mvp.ui
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import br.edu.utfpr.bill_splitter_mvp.R
+import br.edu.utfpr.bill_splitter_mvp.data.DatabaseHandler
 import br.edu.utfpr.bill_splitter_mvp.databinding.ActivityRegisterPersonBinding
+import br.edu.utfpr.bill_splitter_mvp.model.Person
 
 /** Register person (Q2): saves the name in the history and in the split. */
 class RegisterPersonActivity : AppCompatActivity() {
 
     private lateinit var binding : ActivityRegisterPersonBinding
+    private lateinit var database : DatabaseHandler
+    private lateinit var adapter : PersonAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,7 +31,16 @@ class RegisterPersonActivity : AppCompatActivity() {
             insets
         }
 
+        database = DatabaseHandler.getInstance( this )
+        adapter = PersonAdapter( this, mutableListOf() )
+        binding.lvParticipants.adapter = adapter
+
         setButtonListener()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        loadParticipants()
     }
 
     private fun setButtonListener() {
@@ -34,5 +49,41 @@ class RegisterPersonActivity : AppCompatActivity() {
             finish()
         }
 
+        binding.btRegister.setOnClickListener {
+            btRegisterOnClick()
+        }
+
+    }
+
+    private fun btRegisterOnClick() {
+        val name = binding.acName.text.toString().trim()
+
+        if ( name.isEmpty() ) {
+            Toast.makeText( this, R.string.name_required, Toast.LENGTH_SHORT ).show()
+            return
+        }
+
+        // false here means the person is already in the split
+        if ( !database.registerPerson( name ) ) {
+            Toast.makeText( this, getString( R.string.person_already_added, name ), Toast.LENGTH_SHORT ).show()
+            return
+        }
+
+        Toast.makeText( this, getString( R.string.person_registered, name ), Toast.LENGTH_SHORT ).show()
+        binding.acName.text.clear()
+        loadParticipants()
+    }
+
+    // reloads the list and the counter from the database
+    private fun loadParticipants() {
+        val participants : List<Person> = database.getSplitParticipants()
+
+        adapter.clear()
+        adapter.addAll( participants )
+
+        val count = participants.size
+        binding.tvParticipantsCount.text =
+            if ( count == 0 ) getString( R.string.participants_count_zero )
+            else resources.getQuantityString( R.plurals.participants_count, count, count )
     }
 }

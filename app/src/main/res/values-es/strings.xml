@@ -16,6 +16,13 @@
     <string name="enter_the_name">Escribe el nombre</string>
     <string name="register">Registrar</string>
     <string name="participants_title">Participantes del reparto:</string>
+    <string name="name_required">Escribe el nombre</string>
+    <string name="person_already_added">%1$s ya está en la división</string>
+    <string name="person_registered">%1$s añadido(a)</string>
     <string name="participants_count_zero">0 personas</string>
+    <plurals name="participants_count">
+        <item quantity="one">%d persona</item>
+        <item quantity="other">%d personas</item>
+    </plurals>
     <string name="back">Volver</string>
 </resources>
