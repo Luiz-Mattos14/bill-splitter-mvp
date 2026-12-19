@@ -15,15 +15,11 @@ Built as the final assignment of the **Applied Android** postgraduate course (UT
 
 ### Run from Android Studio
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Luiz-Mattos14/bill-splitter-mvp.git
-   ```
-2. In Android Studio choose **File > Open** and select the cloned folder. Wait for the Gradle sync to finish (the first one downloads the dependencies).
-3. Pick a target:
+1. In Android Studio choose **File > Open** and select the project folder. Wait for the Gradle sync to finish (the first one downloads the dependencies).
+2. Pick a target:
    * **Emulator:** *Device Manager > Create device*, with an API 30+ system image.
    * **Real device:** enable *Developer options* and *USB debugging* in the phone settings and connect it with a cable.
-4. Press **Run** (the green triangle, or `Shift + F10`). The app installs and opens on the main menu.
+3. Press **Run** (the green triangle, or `Shift + F10`). The app installs and opens on the main menu.
 
 No account, API key or internet connection is needed: all data stays in a local SQLite database.
 
