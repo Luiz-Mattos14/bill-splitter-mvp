@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Dividir Cuentas</string>
+
+    <!-- Menú principal -->
+    <string name="menu_subtitle">Divide la cuenta sin complicaciones</string>
+    <string name="menu_register_person">Registro de Personas</string>
+    <string name="menu_register_person_desc">Agrega a quienes van a dividir la cuenta</string>
+    <string name="menu_add_expense">Registrar Gastos</string>
+    <string name="menu_add_expense_desc">Anota los gastos de la mesa o individuales</string>
+    <string name="menu_split_bill">Dividir la Cuenta</string>
+    <string name="menu_split_bill_desc">Mira cuánto paga cada persona</string>
+
+    <!-- Registrar persona -->
+    <string name="register_person_title">Registrar Persona</string>
+    <string name="name">Nombre:</string>
+    <string name="enter_the_name">Escribe el nombre</string>
+    <string name="register">Registrar</string>
+    <string name="participants_title">Participantes del reparto:</string>
+    <string name="participants_count_zero">0 personas</string>
+    <string name="back">Volver</string>
+</resources>

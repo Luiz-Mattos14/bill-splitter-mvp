@@ -1,21 +1,21 @@
 <resources>
-    <string name="app_name">Rateio de Contas</string>
+    <string name="app_name">Bill Splitter</string>
 
     <!-- Main menu -->
-    <string name="menu_subtitle">Divida a conta sem confusão</string>
-    <string name="menu_register_person">Cadastro de Pessoas</string>
-    <string name="menu_register_person_desc">Adicione quem vai dividir a conta</string>
-    <string name="menu_add_expense">Lançar Despesas</string>
-    <string name="menu_add_expense_desc">Registre gastos da mesa ou individuais</string>
-    <string name="menu_split_bill">Ratear Conta</string>
-    <string name="menu_split_bill_desc">Veja quanto cada pessoa vai pagar</string>
+    <string name="menu_subtitle">Split the bill without the hassle</string>
+    <string name="menu_register_person">Register People</string>
+    <string name="menu_register_person_desc">Add who is splitting the bill</string>
+    <string name="menu_add_expense">Add Expenses</string>
+    <string name="menu_add_expense_desc">Record shared or individual expenses</string>
+    <string name="menu_split_bill">Split the Bill</string>
+    <string name="menu_split_bill_desc">See how much each person pays</string>
 
     <!-- Register person -->
-    <string name="register_person_title">Cadastrar Pessoa</string>
-    <string name="name">Nome:</string>
-    <string name="enter_the_name">Digite o nome</string>
-    <string name="register">Cadastrar</string>
-    <string name="participants_title">Participantes do rateio:</string>
-    <string name="participants_count_zero">0 pessoas</string>
-    <string name="back">Voltar</string>
+    <string name="register_person_title">Register Person</string>
+    <string name="name">Name:</string>
+    <string name="enter_the_name">Enter the name</string>
+    <string name="register">Register</string>
+    <string name="participants_title">Split participants:</string>
+    <string name="participants_count_zero">0 people</string>
+    <string name="back">Back</string>
 </resources>
