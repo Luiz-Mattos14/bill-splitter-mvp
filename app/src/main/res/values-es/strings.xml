@@ -50,7 +50,7 @@
     <string name="split_summary">Resumen de la mesa</string>
     <string name="split_total">Total de la cuenta: %1$s</string>
     <string name="split_title">Cuánto paga cada uno</string>
-    <string name="split_includes">incluye gastos individuales %1$s</string>
+    <string name="split_includes">incluye %1$s individual</string>
     <string name="split_no_expenses">Añade gastos para dividir la cuenta</string>
     <string name="new_bill">Nueva Cuenta</string>
     <string name="new_bill_confirm_title">¿Empezar una nueva cuenta?</string>

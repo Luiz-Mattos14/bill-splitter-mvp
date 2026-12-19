@@ -73,8 +73,9 @@
                 android:text="@string/split_summary"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:textColor="?attr/colorOnSurfaceVariant"
+                app:layout_constraintBottom_toBottomOf="@+id/tvPeopleCount"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="@+id/tvPeopleCount" />
 
             <TextView
                 android:id="@+id/tvPeopleCount"
@@ -87,9 +88,8 @@
                 android:paddingBottom="4dp"
                 android:textAppearance="?attr/textAppearanceLabelSmall"
                 android:textColor="?attr/colorPrimary"
-                app:layout_constraintBottom_toBottomOf="@+id/tvSummaryTitle"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvSummaryTitle"
+                app:layout_constraintTop_toTopOf="parent"
                 tools:text="3 pessoas" />
 
             <TextView
@@ -101,7 +101,7 @@
                 android:textColor="?attr/colorPrimary"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvSummaryTitle"
+                app:layout_constraintTop_toBottomOf="@+id/tvPeopleCount"
                 tools:text="Total da conta: R$ 70,00" />
 
             <!-- Shared part: label and the calculation in one highlighted line -->
