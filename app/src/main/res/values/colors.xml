@@ -9,6 +9,9 @@
     <!-- Teal tint used by avatars and counters -->
     <color name="teal_tint">#E8F3F0</color>
 
+    <!-- Amber tint used by the expenses counter -->
+    <color name="amber_tint">#FFEDE3</color>
+
     <!-- Palette from the design system (light) -->
     <color name="light_primary">#005C55</color>
     <color name="light_on_primary">#FFFFFF</color>

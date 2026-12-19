@@ -26,4 +26,20 @@
         <item quantity="other">%d personas</item>
     </plurals>
     <string name="back">Volver</string>
+
+    <!-- Add expense -->
+    <string name="amount">Valor:</string>
+    <string name="shared_expense">Gasto Compartido</string>
+    <string name="payer">Quién Paga:</string>
+    <string name="add_expense">Añadir Gasto</string>
+    <string name="amount_invalid">Escribe un valor mayor que cero</string>
+    <string name="register_people_first">Registra primero a las personas</string>
+    <string name="expense_added">Gasto añadido</string>
+    <string name="expenses_title">Gastos registrados</string>
+    <string name="expenses_count_zero">0 gastos</string>
+    <plurals name="expenses_count">
+        <item quantity="one">%d gasto</item>
+        <item quantity="many">%d de gastos</item>
+        <item quantity="other">%d gastos</item>
+    </plurals>
 </resources>

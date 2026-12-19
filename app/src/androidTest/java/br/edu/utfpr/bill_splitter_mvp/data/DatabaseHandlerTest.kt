@@ -40,17 +40,17 @@ class DatabaseHandlerTest {
 
     @Test
     fun registerPerson_savesInBothTables() {
-        assertTrue( banco.registerPerson( "Maria" ) )
+        assertTrue( banco.registerPerson( "Maria da Silva" ) )
 
-        assertEquals( listOf( "Maria" ), banco.getAllPeople().map { it.name } )
-        assertEquals( listOf( "Maria" ), banco.getSplitParticipants().map { it.name } )
+        assertEquals( listOf( "Maria da Silva" ), banco.getAllPeople().map { it.name } )
+        assertEquals( listOf( "Maria da Silva" ), banco.getSplitParticipants().map { it.name } )
     }
 
     @Test
     fun registerPerson_trimsTheName() {
-        banco.registerPerson( "  Maria  " )
+        banco.registerPerson( "  Maria da Silva  " )
 
-        assertEquals( "Maria", banco.getSplitParticipants().first().name )
+        assertEquals( "Maria da Silva", banco.getSplitParticipants().first().name )
     }
 
     @Test
@@ -64,8 +64,8 @@ class DatabaseHandlerTest {
 
     @Test
     fun registerPerson_rejectsDuplicateIgnoringCase() {
-        assertTrue( banco.registerPerson( "Maria" ) )
-        assertFalse( banco.registerPerson( "maria" ) )
+        assertTrue( banco.registerPerson( "Maria da Silva" ) )
+        assertFalse( banco.registerPerson( "maria da silva" ) )
 
         assertEquals( 1, banco.getSplitParticipants().size )
         assertEquals( 1, banco.getAllPeople().size )
@@ -73,10 +73,10 @@ class DatabaseHandlerTest {
 
     @Test
     fun registerPerson_afterClearBill_canBeAddedAgainWithoutDuplicatingTheHistory() {
-        banco.registerPerson( "Maria" )
+        banco.registerPerson( "Maria da Silva" )
         banco.clearBill()
 
-        assertTrue( banco.registerPerson( "Maria" ) )
+        assertTrue( banco.registerPerson( "Maria da Silva" ) )
 
         assertEquals( 1, banco.getAllPeople().size )
         assertEquals( 1, banco.getSplitParticipants().size )
@@ -84,18 +84,18 @@ class DatabaseHandlerTest {
 
     @Test
     fun getAllPeople_isSortedByNameIgnoringCase() {
-        banco.registerPerson( "pedro" )
-        banco.registerPerson( "Ana" )
-        banco.registerPerson( "José" )
+        banco.registerPerson( "pedro lima" )
+        banco.registerPerson( "Ana Souza" )
+        banco.registerPerson( "José Pereira" )
 
-        assertEquals( listOf( "Ana", "José", "pedro" ), banco.getAllPeople().map { it.name } )
+        assertEquals( listOf( "Ana Souza", "José Pereira", "pedro lima" ), banco.getAllPeople().map { it.name } )
     }
 
     // -------------------------------------------------------------- expenses
 
     @Test
     fun insertExpense_sharedIgnoresThePayer() {
-        banco.insertExpense( Expense( amount = 45.0, shared = true, payer = "Maria" ) )
+        banco.insertExpense( Expense( amount = 45.0, shared = true, payer = "Maria da Silva" ) )
 
         val saved = banco.getExpenses().first()
         assertTrue( saved.shared )
@@ -104,11 +104,11 @@ class DatabaseHandlerTest {
 
     @Test
     fun insertExpense_individualKeepsThePayer() {
-        banco.insertExpense( Expense( amount = 10.0, shared = false, payer = "José" ) )
+        banco.insertExpense( Expense( amount = 10.0, shared = false, payer = "José Pereira" ) )
 
         val saved = banco.getExpenses().first()
         assertFalse( saved.shared )
-        assertEquals( "José", saved.payer )
+        assertEquals( "José Pereira", saved.payer )
         assertEquals( 10.0, saved.amount, 0.0 )
     }
 
@@ -116,7 +116,7 @@ class DatabaseHandlerTest {
     fun getExpenses_returnsInInsertOrderWithGeneratedIds() {
         banco.insertExpense( Expense( amount = 45.0, shared = true ) )
         banco.insertExpense( Expense( amount = 15.0, shared = true ) )
-        banco.insertExpense( Expense( amount = 10.0, shared = false, payer = "José" ) )
+        banco.insertExpense( Expense( amount = 10.0, shared = false, payer = "José Pereira" ) )
 
         val expenses = banco.getExpenses()
         assertEquals( listOf( 45.0, 15.0, 10.0 ), expenses.map { it.amount } )
@@ -127,13 +127,13 @@ class DatabaseHandlerTest {
 
     @Test
     fun clearBill_removesExpensesAndParticipantsButKeepsTheHistory() {
-        banco.registerPerson( "Maria" )
+        banco.registerPerson( "Maria da Silva" )
         banco.insertExpense( Expense( amount = 45.0, shared = true ) )
 
         banco.clearBill()
 
         assertTrue( banco.getExpenses().isEmpty() )
         assertTrue( banco.getSplitParticipants().isEmpty() )
-        assertEquals( listOf( "Maria" ), banco.getAllPeople().map { it.name } )
+        assertEquals( listOf( "Maria da Silva" ), banco.getAllPeople().map { it.name } )
     }
 }

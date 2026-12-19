@@ -2,4 +2,7 @@
 <resources>
     <!-- Teal tint used by avatars and counters (dark) -->
     <color name="teal_tint">#1F3A37</color>
+
+    <!-- Amber tint used by the expenses counter (dark) -->
+    <color name="amber_tint">#3A2A1C</color>
 </resources>

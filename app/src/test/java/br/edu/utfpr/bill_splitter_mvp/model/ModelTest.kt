@@ -11,15 +11,15 @@ class ModelTest {
 
     @Test
     fun person_defaultIdIsZero() {
-        val person = Person( name = "Maria" )
+        val person = Person( name = "Maria da Silva" )
 
         assertEquals( 0L, person.id )
-        assertEquals( "Maria", person.name )
+        assertEquals( "Maria da Silva", person.name )
     }
 
     @Test
     fun person_sameValuesAreEqual() {
-        assertEquals( Person( 1, "Maria" ), Person( 1, "Maria" ) )
+        assertEquals( Person( 1, "Maria da Silva" ), Person( 1, "Maria da Silva" ) )
     }
 
     @Test
@@ -33,15 +33,15 @@ class ModelTest {
 
     @Test
     fun expense_individualKeepsThePayer() {
-        val expense = Expense( amount = 10.0, shared = false, payer = "José" )
+        val expense = Expense( amount = 10.0, shared = false, payer = "José Pereira" )
 
         assertFalse( expense.shared )
-        assertEquals( "José", expense.payer )
+        assertEquals( "José Pereira", expense.payer )
     }
 
     @Test
     fun expense_copyChangesOnlyTheGivenField() {
-        val original = Expense( 1, 10.0, false, "José" )
+        val original = Expense( 1, 10.0, false, "José Pereira" )
         val changed = original.copy( amount = 12.5 )
 
         assertEquals( 12.5, changed.amount, 0.0 )

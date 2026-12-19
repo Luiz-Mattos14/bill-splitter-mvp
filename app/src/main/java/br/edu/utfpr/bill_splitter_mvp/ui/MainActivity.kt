@@ -35,10 +35,19 @@ class MainActivity : AppCompatActivity() {
             cvRegisterPersonOnClick()
         }
 
+        binding.cvAddExpense.setOnClickListener {
+            cvAddExpenseOnClick()
+        }
+
     }
 
     private fun cvRegisterPersonOnClick() {
         val intent = Intent( this, RegisterPersonActivity::class.java )
+        startActivity( intent )
+    }
+
+    private fun cvAddExpenseOnClick() {
+        val intent = Intent( this, AddExpenseActivity::class.java )
         startActivity( intent )
     }
 }

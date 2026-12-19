@@ -34,9 +34,6 @@ class RegisterPersonTest {
         DatabaseHandler.getInstance( context ).clearBill()
     }
 
-    // a different name on every run, so old history never matches by accident
-    private fun uniqueName(base: String) = base + ( System.nanoTime() % 100000 )
-
     // types the name, closes the suggestions (they cover the button) and taps Register
     private fun register(scenario: ActivityScenario<RegisterPersonActivity>, name: String) {
         onView( withId( R.id.acName ) ).perform( replaceText( name ), closeSoftKeyboard() )
@@ -53,7 +50,7 @@ class RegisterPersonTest {
 
     @Test
     fun register_addsThePersonToTheList() {
-        val name = uniqueName( "Maria" )
+        val name = "Maria da Silva"
         ActivityScenario.launch( RegisterPersonActivity::class.java ).use { scenario ->
             register( scenario, name )
 
@@ -64,7 +61,7 @@ class RegisterPersonTest {
     @Test
     fun register_clearsTheNameField() {
         ActivityScenario.launch( RegisterPersonActivity::class.java ).use { scenario ->
-            register( scenario, uniqueName( "Jose" ) )
+            register( scenario, "José Pereira" )
 
             onView( withId( R.id.acName ) ).check( matches( withText( "" ) ) )
         }
@@ -81,7 +78,7 @@ class RegisterPersonTest {
 
     @Test
     fun register_repeatedNameIgnoringCaseIsNotAddedTwice() {
-        val name = uniqueName( "Ana" )
+        val name = "Ana Souza"
         ActivityScenario.launch( RegisterPersonActivity::class.java ).use { scenario ->
             register( scenario, name )
             register( scenario, name.uppercase() )
@@ -95,22 +92,22 @@ class RegisterPersonTest {
         ActivityScenario.launch( RegisterPersonActivity::class.java ).use { scenario ->
             onView( withId( R.id.tvParticipantsCount ) ).check( matches( withText( counterText( 0 ) ) ) )
 
-            register( scenario, uniqueName( "Carlos" ) )
+            register( scenario, "Carlos Lima" )
             onView( withId( R.id.tvParticipantsCount ) ).check( matches( withText( counterText( 1 ) ) ) )
 
-            register( scenario, uniqueName( "Beatriz" ) )
+            register( scenario, "Beatriz Costa" )
             onView( withId( R.id.tvParticipantsCount ) ).check( matches( withText( counterText( 2 ) ) ) )
         }
     }
 
     @Test
     fun register_oldNamesAppearAsSuggestions() {
-        val name = uniqueName( "Zelia" )
+        val name = "Tereza Nogueira"
         ActivityScenario.launch( RegisterPersonActivity::class.java ).use { scenario ->
             register( scenario, name )
 
             // the suggestions only open while the field has focus, so tap it first
-            onView( withId( R.id.acName ) ).perform( click(), replaceText( "Zel" ) )
+            onView( withId( R.id.acName ) ).perform( click(), replaceText( "Ter" ) )
 
             onView( withText( name ) ).inRoot( isPlatformPopup() ).check( matches( isDisplayed() ) )
         }

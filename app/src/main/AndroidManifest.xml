@@ -25,6 +25,10 @@
         <activity
             android:name=".ui.RegisterPersonActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.AddExpenseActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
