@@ -1,7 +1,7 @@
 package br.edu.utfpr.bill_splitter_mvp.model
 
-/** How much one person has to pay. */
-data class Share(val name: String, val amount: Double)
+/** How much one person has to pay; [individual] is the part that comes from the person's own expenses. */
+data class Share(val name: String, val amount: Double, val individual: Double = 0.0)
 
 /**
  * Split rule (Q4), pure Kotlin: no screen and no database, so it is easy to test.
@@ -21,6 +21,7 @@ object BillSplitter {
 
         // name (ignoring case) -> cents; keeps the order the people were added
         val cents = LinkedHashMap<String, Long>()
+        val individualCents = HashMap<String, Long>()
         val names = HashMap<String, String>()
         for ( person in participants ) {
             cents[ key( person.name ) ] = 0L
@@ -36,6 +37,7 @@ object BillSplitter {
                 val k = key( payer )
                 names.putIfAbsent( k, payer.trim() )
                 cents[ k ] = ( cents[ k ] ?: 0L ) + toCents( expense.amount )
+                individualCents[ k ] = ( individualCents[ k ] ?: 0L ) + toCents( expense.amount )
             }
         }
 
@@ -48,8 +50,12 @@ object BillSplitter {
             cents[ k ] = cents.getValue( k ) + part + if ( index < leftover ) 1 else 0
         }
 
-        return cents.map { ( k, value ) -> Share( names.getValue( k ), value / 100.0 ) }
+        return cents.map { ( k, value ) -> Share( names.getValue( k ), value / 100.0, ( individualCents[ k ] ?: 0L ) / 100.0 ) }
     }
+
+    /** Sum of the shared expenses only. */
+    fun sharedTotal(expenses: List<Expense>): Double =
+        expenses.filter { it.shared }.sumOf { toCents( it.amount ) } / 100.0
 
     /** Sum of all the expenses. */
     fun total(expenses: List<Expense>): Double = expenses.sumOf { toCents( it.amount ) } / 100.0

@@ -39,6 +39,10 @@ class MainActivity : AppCompatActivity() {
             cvAddExpenseOnClick()
         }
 
+        binding.cvSplitBill.setOnClickListener {
+            cvSplitBillOnClick()
+        }
+
     }
 
     private fun cvRegisterPersonOnClick() {
@@ -48,6 +52,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun cvAddExpenseOnClick() {
         val intent = Intent( this, AddExpenseActivity::class.java )
+        startActivity( intent )
+    }
+
+    private fun cvSplitBillOnClick() {
+        val intent = Intent( this, SplitBillActivity::class.java )
         startActivity( intent )
     }
 }

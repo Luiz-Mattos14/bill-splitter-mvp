@@ -42,4 +42,16 @@
         <item quantity="many">%d de gastos</item>
         <item quantity="other">%d gastos</item>
     </plurals>
+
+    <!-- Split the bill -->
+    <string name="split_summary">Resumen de la mesa</string>
+    <string name="split_total">Total de la cuenta: %1$s</string>
+    <string name="split_title">Cuánto paga cada uno</string>
+    <string name="split_includes">incluye gastos individuales %1$s</string>
+    <string name="split_no_expenses">Añade gastos para dividir la cuenta</string>
+    <plurals name="split_shared_info">
+        <item quantity="one">Compartido: %1$s ÷ %2$d persona = %3$s cada uno</item>
+        <item quantity="many">Compartido: %1$s ÷ %2$d de personas = %3$s cada uno</item>
+        <item quantity="other">Compartido: %1$s ÷ %2$d personas = %3$s cada uno</item>
+    </plurals>
 </resources>

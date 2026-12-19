@@ -75,7 +75,24 @@ class BillSplitterTest {
         val shares = BillSplitter.split( people, expenses )
 
         assertEquals( 4, shares.size )
-        assertEquals( Share( "Ana Souza", 12.0 ), shares.last() )
+        assertEquals( Share( "Ana Souza", 12.0, 12.0 ), shares.last() )
+    }
+
+    @Test
+    fun share_tellsHowMuchComesFromTheOwnIndividualExpenses() {
+        val expenses = listOf( dinner, Expense( amount = 10.0, shared = false, payer = "José Pereira" ) )
+
+        val shares = BillSplitter.split( people, expenses )
+
+        assertEquals( listOf( 0.0, 10.0, 0.0 ), shares.map { it.individual } )
+        assertEquals( 25.0, shares[1].amount, 0.0 )   // 15 of the dinner + 10 own
+    }
+
+    @Test
+    fun sharedTotal_addsOnlyTheSharedExpenses() {
+        val expenses = listOf( dinner, drinks, Expense( amount = 10.0, shared = false, payer = "José Pereira" ) )
+
+        assertEquals( 60.0, BillSplitter.sharedTotal( expenses ), 0.0 )
     }
 
     @Test

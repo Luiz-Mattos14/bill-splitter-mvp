@@ -42,4 +42,15 @@
         <item quantity="one">%d item</item>
         <item quantity="other">%d items</item>
     </plurals>
+
+    <!-- Split the bill -->
+    <string name="split_summary">Table summary</string>
+    <string name="split_total">Bill total: %1$s</string>
+    <string name="split_title">What each one pays</string>
+    <string name="split_includes">includes individual expenses %1$s</string>
+    <string name="split_no_expenses">Add expenses to split the bill</string>
+    <plurals name="split_shared_info">
+        <item quantity="one">Shared: %1$s ÷ %2$d person = %3$s each</item>
+        <item quantity="other">Shared: %1$s ÷ %2$d people = %3$s each</item>
+    </plurals>
 </resources>
