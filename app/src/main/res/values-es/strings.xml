@@ -57,9 +57,10 @@
     <string name="new_bill_confirm_message">Esto elimina a todas las personas de la división y todos los gastos. Los nombres guardados siguen apareciendo como sugerencias.</string>
     <string name="cancel">Cancelar</string>
     <string name="new_bill_started">Nueva cuenta iniciada</string>
+    <string name="split_shared_label">Compartido</string>
     <plurals name="split_shared_info">
-        <item quantity="one">Compartido: %1$s ÷ %2$d persona = %3$s cada uno</item>
-        <item quantity="many">Compartido: %1$s ÷ %2$d de personas = %3$s cada uno</item>
-        <item quantity="other">Compartido: %1$s ÷ %2$d personas = %3$s cada uno</item>
+        <item quantity="one">%1$s ÷ %2$d persona = %3$s cada uno</item>
+        <item quantity="many">%1$s ÷ %2$d de personas = %3$s cada uno</item>
+        <item quantity="other">%1$s ÷ %2$d personas = %3$s cada uno</item>
     </plurals>
 </resources>

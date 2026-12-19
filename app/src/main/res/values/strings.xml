@@ -58,8 +58,9 @@
     <string name="new_bill_confirm_message">This removes everyone in the split and all the expenses. The saved names keep appearing as suggestions.</string>
     <string name="cancel">Cancel</string>
     <string name="new_bill_started">New bill started</string>
+    <string name="split_shared_label">Shared</string>
     <plurals name="split_shared_info">
-        <item quantity="one">Shared: %1$s ÷ %2$d person = %3$s each</item>
-        <item quantity="other">Shared: %1$s ÷ %2$d people = %3$s each</item>
+        <item quantity="one">%1$s ÷ %2$d person = %3$s each</item>
+        <item quantity="other">%1$s ÷ %2$d people = %3$s each</item>
     </plurals>
 </resources>

@@ -4,7 +4,7 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- Launcher icon background (teal of the icon artwork) -->
-    <color name="ic_launcher_background">#055F5A</color>
+    <color name="ic_launcher_background">#107B74</color>
 
     <!-- Teal tint used by avatars and counters -->
     <color name="teal_tint">#E8F3F0</color>

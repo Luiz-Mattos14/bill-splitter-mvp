@@ -11,19 +11,19 @@
     android:paddingEnd="16dp"
     android:paddingBottom="8dp">
 
-    <!-- Round avatar with the initials -->
-    <TextView
-        android:id="@+id/tvInitialsListElement"
+    <!-- Round avatar with the user icon (teal or amber, set by the adapter) -->
+    <ImageView
+        android:id="@+id/ivPersonListElement"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:background="@drawable/bg_avatar"
-        android:gravity="center"
-        android:textAppearance="?attr/textAppearanceLabelMedium"
-        android:textColor="?attr/colorPrimary"
+        android:importantForAccessibility="no"
+        android:padding="8dp"
+        android:src="@drawable/ic_person"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:text="MS" />
+        app:tint="?attr/colorPrimary" />
 
     <!-- Person name -->
     <TextView
@@ -36,7 +36,7 @@
         android:textColor="?attr/colorOnSurface"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/ivCheckListElement"
-        app:layout_constraintStart_toEndOf="@+id/tvInitialsListElement"
+        app:layout_constraintStart_toEndOf="@+id/ivPersonListElement"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="Maria da Silva" />
 

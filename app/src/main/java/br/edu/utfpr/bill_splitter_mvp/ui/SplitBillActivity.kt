@@ -98,8 +98,10 @@ class SplitBillActivity : AppCompatActivity() {
         binding.tvPeopleCount.text = resources.getQuantityString( R.plurals.participants_count, count, count )
         binding.tvTotal.text = getString( R.string.split_total, Money.format( BillSplitter.total( expenses ) ) )
 
-        // "Shared: R$ 60,00 ÷ 3 people = R$ 20,00 each" only when there is a shared expense
-        binding.tvSharedInfo.visibility = if ( shared > 0.0 ) View.VISIBLE else View.GONE
+        // "R$ 60,00 ÷ 3 people = R$ 20,00 each" only when there is a shared expense
+        val sharedVisibility = if ( shared > 0.0 ) View.VISIBLE else View.GONE
+        binding.tvSharedLabel.visibility = sharedVisibility
+        binding.tvSharedInfo.visibility = sharedVisibility
         binding.tvSharedInfo.text = resources.getQuantityString(
             R.plurals.split_shared_info, count, Money.format( shared ), count, Money.format( shared / count )
         )

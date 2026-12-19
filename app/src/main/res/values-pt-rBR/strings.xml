@@ -57,9 +57,10 @@
     <string name="new_bill_confirm_message">Isso remove todas as pessoas do rateio e todas as despesas. Os nomes salvos continuam aparecendo como sugestões.</string>
     <string name="cancel">Cancelar</string>
     <string name="new_bill_started">Nova conta iniciada</string>
+    <string name="split_shared_label">Compartilhado</string>
     <plurals name="split_shared_info">
-        <item quantity="one">Compartilhado: %1$s ÷ %2$d pessoa = %3$s cada</item>
-        <item quantity="many">Compartilhado: %1$s ÷ %2$d de pessoas = %3$s cada</item>
-        <item quantity="other">Compartilhado: %1$s ÷ %2$d pessoas = %3$s cada</item>
+        <item quantity="one">%1$s ÷ %2$d pessoa = %3$s cada</item>
+        <item quantity="many">%1$s ÷ %2$d de pessoas = %3$s cada</item>
+        <item quantity="other">%1$s ÷ %2$d pessoas = %3$s cada</item>
     </plurals>
 </resources>
