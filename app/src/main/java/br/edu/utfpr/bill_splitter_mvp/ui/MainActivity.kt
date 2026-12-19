@@ -1,6 +1,7 @@
-package br.edu.utfpr.bill_splitter_mvp
+package br.edu.utfpr.bill_splitter_mvp.ui
 
 import android.os.Bundle
+import br.edu.utfpr.bill_splitter_mvp.R
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
