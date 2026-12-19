@@ -22,6 +22,7 @@
     <string name="participants_count_zero">0 pessoas</string>
     <plurals name="participants_count">
         <item quantity="one">%d pessoa</item>
+        <item quantity="many">%d de pessoas</item>
         <item quantity="other">%d pessoas</item>
     </plurals>
     <string name="back">Voltar</string>
