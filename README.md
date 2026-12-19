@@ -117,18 +117,44 @@ The project was built in small steps, each one tested on a real device before th
 
 The database tests never touch the real app data: each test creates its own temporary database.
 
-## Build and run
+## Installation
 
-Requirements: a recent Android Studio (JDK 17+ is bundled), Android 11 (API 30) or newer.
+### Requirements
+
+* [Android Studio](https://developer.android.com/studio) (recent version, it already bundles the JDK and the Android SDK)
+* An Android 11 (API 30) or newer device or emulator
+
+### Run from Android Studio
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Luiz-Mattos14/bill-splitter-mvp.git
+   ```
+2. In Android Studio choose **File > Open** and select the cloned folder. Wait for the Gradle sync to finish (the first one downloads the dependencies).
+3. Pick a target:
+   * **Emulator:** *Device Manager > Create device*, with an API 30+ system image.
+   * **Real device:** enable *Developer options* and *USB debugging* in the phone settings and connect it with a cable.
+4. Press **Run** (the green triangle, or `Shift + F10`). The app installs and opens on the main menu.
+
+No account, API key or internet connection is needed: all data stays in a local SQLite database.
+
+### Run from the command line
 
 ```bash
-./gradlew assembleDebug              # build
-./gradlew installDebug               # install on a connected device or emulator
-./gradlew testDebugUnitTest          # unit tests
-./gradlew connectedDebugAndroidTest  # instrumented tests (device unlocked and awake)
+./gradlew installDebug      # build and install on the connected device or emulator
+adb shell am start -n br.edu.utfpr.bill_splitter_mvp/.ui.MainActivity
 ```
 
-The instrumented tests need an unlocked, awake device: with the lock screen on, Espresso finds no active screen.
+The debug APK is also written to `app/build/outputs/apk/debug/app-debug.apk` by `./gradlew assembleDebug`, and can be copied to a phone and installed manually (allow *Install unknown apps* for the file manager you use).
+
+## Running the tests
+
+```bash
+./gradlew testDebugUnitTest          # unit tests (JVM, no device needed)
+./gradlew connectedDebugAndroidTest  # instrumented tests (device or emulator, unlocked and awake)
+```
+
+The instrumented tests need an unlocked, awake device: with the lock screen on, Espresso finds no active screen. Gradle also uninstalls the app (and its data) when they finish, so run them on a device that does not hold bills you want to keep.
 
 ## Tech stack
 
