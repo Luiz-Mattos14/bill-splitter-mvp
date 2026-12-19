@@ -1,7 +1,6 @@
 package br.edu.utfpr.bill_splitter_mvp.ui
 
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -82,7 +81,7 @@ class RegisterPersonActivity : AppCompatActivity() {
     private fun loadSuggestions() {
         val names = database.getAllPeople().map { it.name }
         binding.acName.setAdapter(
-            ArrayAdapter( this, android.R.layout.simple_dropdown_item_1line, names )
+            SuggestionAdapter( this, names ) { binding.acName.text.toString() }
         )
     }
 

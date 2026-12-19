@@ -44,7 +44,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btBack" />
 
-    <!-- Name field with suggestions (the suggestions come in step 5c) -->
+    <!-- Name field with suggestions -->
     <TextView
         android:id="@+id/tvName"
         android:layout_width="wrap_content"
@@ -66,6 +66,7 @@
         android:layout_marginEnd="20dp"
         android:background="@drawable/bg_input"
         android:completionThreshold="1"
+        android:dropDownVerticalOffset="4dp"
         android:hint="@string/enter_the_name"
         android:imeOptions="actionDone"
         android:importantForAutofill="no"
@@ -74,6 +75,7 @@
         android:minHeight="48dp"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
+        android:popupBackground="@drawable/bg_dropdown"
         android:textColor="?attr/colorOnSurface"
         android:textAppearance="?attr/textAppearanceBodyLarge"
         android:textColorHint="?attr/colorOnSurfaceVariant"
@@ -81,7 +83,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvName" />
 
-    <!-- Saves the person (wired in step 5b) -->
+    <!-- Saves the person -->
     <Button
         android:id="@+id/btRegister"
         android:layout_width="0dp"

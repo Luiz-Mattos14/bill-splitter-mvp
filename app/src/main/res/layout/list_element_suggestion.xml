@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Line between suggestions (hidden on the first one) -->
+    <View
+        android:id="@+id/vDividerListElementSuggestion"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/colorSurfaceContainer" />
+
+    <!-- Person icon and suggested name; the part already typed is highlighted by the adapter -->
+    <TextView
+        android:id="@+id/tvNameListElementSuggestion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:drawablePadding="12dp"
+        app:drawableStartCompat="@drawable/ic_person"
+        app:drawableTint="?attr/colorPrimary"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="?attr/colorOnSurface"
+        tools:text="Maria da Silva" />
+</LinearLayout>
