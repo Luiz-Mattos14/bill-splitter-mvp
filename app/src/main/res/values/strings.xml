@@ -9,4 +9,13 @@
     <string name="menu_add_expense_desc">Registre gastos da mesa ou individuais</string>
     <string name="menu_split_bill">Ratear Conta</string>
     <string name="menu_split_bill_desc">Veja quanto cada pessoa vai pagar</string>
+
+    <!-- Register person -->
+    <string name="register_person_title">Cadastrar Pessoa</string>
+    <string name="name">Nome:</string>
+    <string name="enter_the_name">Digite o nome</string>
+    <string name="register">Cadastrar</string>
+    <string name="participants_title">Participantes do rateio:</string>
+    <string name="participants_count_zero">0 pessoas</string>
+    <string name="back">Voltar</string>
 </resources>

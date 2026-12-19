@@ -23,6 +23,7 @@
         <item name="colorSurfaceContainerHigh">@color/dark_surface_container_high</item>
         <item name="colorSurfaceContainerHighest">@color/dark_surface_container_highest</item>
         <item name="colorOutline">@color/dark_outline</item>
+        <item name="materialButtonStyle">@style/Widget.BillSplitter.Button</item>
         <item name="colorOutlineVariant">@color/dark_outline_variant</item>
     </style>
 </resources>

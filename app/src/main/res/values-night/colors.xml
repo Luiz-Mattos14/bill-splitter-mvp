@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Teal tint used by avatars and counters (dark) -->
+    <color name="teal_tint">#1F3A37</color>
+</resources>

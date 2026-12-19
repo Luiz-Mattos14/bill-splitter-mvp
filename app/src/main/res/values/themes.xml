@@ -23,6 +23,7 @@
         <item name="colorSurfaceContainerHigh">@color/light_surface_container_high</item>
         <item name="colorSurfaceContainerHighest">@color/light_surface_container_highest</item>
         <item name="colorOutline">@color/light_outline</item>
+        <item name="materialButtonStyle">@style/Widget.BillSplitter.Button</item>
         <item name="colorOutlineVariant">@color/light_outline_variant</item>
     </style>
 
