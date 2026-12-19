@@ -9,6 +9,7 @@ import androidx.test.espresso.action.ViewActions.closeSoftKeyboard
 import androidx.test.espresso.action.ViewActions.replaceText
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.isChecked
+import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isEnabled
 import androidx.test.espresso.matcher.ViewMatchers.withId
@@ -16,6 +17,7 @@ import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import br.edu.utfpr.bill_splitter_mvp.R
 import br.edu.utfpr.bill_splitter_mvp.data.DatabaseHandler
+import org.hamcrest.Matchers.allOf
 import org.hamcrest.Matchers.not
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -41,6 +43,13 @@ class AddExpenseTest {
         onView( withId( R.id.etAmount ) ).perform( replaceText( amount ), closeSoftKeyboard() )
         onView( withId( R.id.btAddExpense ) ).perform( click() )
     }
+
+    private fun addExpense(amount: String, description: String) {
+        onView( withId( R.id.etDescription ) ).perform( replaceText( description ), closeSoftKeyboard() )
+        addExpense( amount )
+    }
+
+    private fun inList(text: String) = allOf( withText( text ), isDescendantOfA( withId( R.id.lvExpenses ) ) )
 
     private fun counterText(count: Int) =
         if ( count == 0 ) context.getString( R.string.expenses_count_zero )
@@ -127,6 +136,54 @@ class AddExpenseTest {
             addExpense( "30" )
 
             assertEquals( 0, database.getExpenses().size )
+        }
+    }
+
+    @Test
+    fun addExpense_savesTheOptionalDescription() {
+        ActivityScenario.launch( AddExpenseActivity::class.java ).use {
+            addExpense( "12", "Cerveja" )
+
+            assertEquals( "Cerveja", database.getExpenses().single().description )
+        }
+    }
+
+    @Test
+    fun addExpense_withoutDescriptionStillWorks() {
+        ActivityScenario.launch( AddExpenseActivity::class.java ).use {
+            addExpense( "12" )
+
+            assertNull( database.getExpenses().single().description )
+        }
+    }
+
+    @Test
+    fun addExpense_clearsTheDescriptionAfterSaving() {
+        ActivityScenario.launch( AddExpenseActivity::class.java ).use {
+            addExpense( "12", "Cerveja" )
+
+            onView( withId( R.id.etDescription ) ).check( matches( withText( "" ) ) )
+        }
+    }
+
+    @Test
+    fun list_sharedExpenseShowsTheDescriptionAndSharedMark() {
+        ActivityScenario.launch( AddExpenseActivity::class.java ).use {
+            onView( withId( R.id.cbShared ) ).perform( click() )
+            addExpense( "45", "Jantar" )
+
+            onView( inList( context.getString( R.string.expense_shared_with_description, "Jantar" ) ) )
+                .check( matches( isDisplayed() ) )
+        }
+    }
+
+    @Test
+    fun list_individualExpenseShowsTheDescriptionAndThePayer() {
+        ActivityScenario.launch( AddExpenseActivity::class.java ).use {
+            addExpense( "12", "Cerveja" )
+
+            onView( inList( context.getString( R.string.expense_with_payer, "Cerveja", "Maria da Silva" ) ) )
+                .check( matches( isDisplayed() ) )
         }
     }
 }

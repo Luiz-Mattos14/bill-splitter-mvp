@@ -29,6 +29,9 @@
 
     <!-- Add expense -->
     <string name="amount">Valor:</string>
+    <string name="description">Descrição (opcional):</string>
+    <string name="description_hint">Ex.: Jantar</string>
+    <string name="expense_shared_with_description">%1$s (compartilhada)</string>
     <string name="shared_expense">Despesa Compartilhada</string>
     <string name="payer">Quem Paga:</string>
     <string name="add_expense">Adicionar Despesa</string>

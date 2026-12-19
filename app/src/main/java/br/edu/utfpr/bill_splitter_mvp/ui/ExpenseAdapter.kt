@@ -26,13 +26,17 @@ class ExpenseAdapter(context: Context, expenses: MutableList<Expense>) :
         // shared: people icon and neutral amount | individual: payer name in the secondary color
         if ( expense.shared ) {
             binding.ivIconListElementExpense.setImageResource( R.drawable.ic_people )
-            binding.tvDescriptionListElementExpense.setText( R.string.shared_expense )
+            binding.tvDescriptionListElementExpense.text =
+                if ( expense.description == null ) context.getString( R.string.shared_expense )
+                else context.getString( R.string.expense_shared_with_description, expense.description )
             binding.ivIconListElementExpense.setColorFilter( MaterialColors.getColor( root, androidx.appcompat.R.attr.colorPrimary ) )
             binding.tvAmountListElementExpense.setTextColor( MaterialColors.getColor( root, com.google.android.material.R.attr.colorOnSurface ) )
         } else {
             val secondary = MaterialColors.getColor( root, com.google.android.material.R.attr.colorSecondary )
             binding.ivIconListElementExpense.setImageResource( R.drawable.ic_person )
-            binding.tvDescriptionListElementExpense.text = expense.payer
+            binding.tvDescriptionListElementExpense.text =
+                if ( expense.description == null ) expense.payer
+                else context.getString( R.string.expense_with_payer, expense.description, expense.payer )
             binding.ivIconListElementExpense.setColorFilter( secondary )
             binding.tvAmountListElementExpense.setTextColor( secondary )
         }

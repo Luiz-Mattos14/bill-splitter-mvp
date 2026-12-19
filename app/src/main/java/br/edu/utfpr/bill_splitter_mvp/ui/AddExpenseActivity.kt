@@ -88,10 +88,14 @@ class AddExpenseActivity : AppCompatActivity() {
         val shared = binding.cbShared.isChecked
         val payer = if ( shared ) null else binding.spPayer.selectedItem as String
 
-        database.insertExpense( Expense( amount = amount, shared = shared, payer = payer ) )
+        // the description is optional: blank becomes null in the database
+        val description = binding.etDescription.text.toString().trim().ifEmpty { null }
+
+        database.insertExpense( Expense( amount = amount, shared = shared, payer = payer, description = description ) )
 
         Toast.makeText( this, R.string.expense_added, Toast.LENGTH_SHORT ).show()
         binding.etAmount.text.clear()
+        binding.etDescription.text.clear()
         loadExpenses()
     }
 

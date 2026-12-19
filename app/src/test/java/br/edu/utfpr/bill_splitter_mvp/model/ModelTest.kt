@@ -28,6 +28,7 @@ class ModelTest {
 
         assertEquals( 0L, expense.id )
         assertNull( expense.payer )
+        assertNull( expense.description )
         assertTrue( expense.shared )
     }
 

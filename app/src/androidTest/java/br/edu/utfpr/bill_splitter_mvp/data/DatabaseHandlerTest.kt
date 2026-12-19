@@ -123,6 +123,50 @@ class DatabaseHandlerTest {
         assertEquals( 3, expenses.map { it.id }.toSet().size )
     }
 
+    @Test
+    fun insertExpense_savesTheDescriptionTrimmed() {
+        banco.insertExpense( Expense( amount = 45.0, shared = true, description = "  Jantar  " ) )
+
+        assertEquals( "Jantar", banco.getExpenses().first().description )
+    }
+
+    @Test
+    fun insertExpense_withoutOrBlankDescriptionSavesNull() {
+        banco.insertExpense( Expense( amount = 45.0, shared = true ) )
+        banco.insertExpense( Expense( amount = 15.0, shared = true, description = "   " ) )
+
+        assertTrue( banco.getExpenses().all { it.description == null } )
+    }
+
+    // The version 1 database (without the description column) must keep its data after the update
+    @Test
+    fun upgradeFromVersion1_keepsTheDataAndAddsTheDescription() {
+        val oldDatabase = "test_old_db_" + System.nanoTime() + ".sqlite"
+        val old = context.openOrCreateDatabase( oldDatabase, Context.MODE_PRIVATE, null )
+        old.execSQL( "CREATE TABLE todasAsPessoas (_id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)" )
+        old.execSQL( "CREATE TABLE pessoaParaRatear (_id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)" )
+        old.execSQL( "CREATE TABLE Despesas (_id INTEGER PRIMARY KEY AUTOINCREMENT, amount REAL, shared INTEGER, payer TEXT)" )
+        old.execSQL( "INSERT INTO pessoaParaRatear (name) VALUES ('Maria da Silva')" )
+        old.execSQL( "INSERT INTO Despesas (amount, shared, payer) VALUES (45.0, 1, NULL)" )
+        old.version = 1
+        old.close()
+
+        val upgraded = DatabaseHandler( context, oldDatabase )
+        try {
+            assertEquals( listOf( "Maria da Silva" ), upgraded.getSplitParticipants().map { it.name } )
+            val saved = upgraded.getExpenses().single()
+            assertEquals( 45.0, saved.amount, 0.0 )
+            assertNull( saved.description )
+
+            // and the new column works
+            upgraded.insertExpense( Expense( amount = 5.0, shared = true, description = "Bebida" ) )
+            assertEquals( "Bebida", upgraded.getExpenses().last().description )
+        } finally {
+            upgraded.close()
+            context.deleteDatabase( oldDatabase )
+        }
+    }
+
     // ------------------------------------------------------------ new bill
 
     @Test
