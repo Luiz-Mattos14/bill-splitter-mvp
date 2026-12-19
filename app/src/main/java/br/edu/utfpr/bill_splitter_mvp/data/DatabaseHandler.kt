@@ -14,8 +14,8 @@ import br.edu.utfpr.bill_splitter_mvp.model.Person
  * - pessoaParaRatear : only the people taking part in the split
  * - Despesas         : launched expenses
  */
-class DatabaseHandler private constructor(context: Context) :
-    SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+class DatabaseHandler internal constructor(context: Context, databaseName: String = DATABASE_NAME) :
+    SQLiteOpenHelper(context, databaseName, null, DATABASE_VERSION) {
 
     override fun onCreate(db: SQLiteDatabase?) {
         db?.execSQL("CREATE TABLE IF NOT EXISTS $TABLE_ALL_PEOPLE " +
