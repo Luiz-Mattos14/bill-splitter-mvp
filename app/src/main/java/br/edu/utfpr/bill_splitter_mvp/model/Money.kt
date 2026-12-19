@@ -9,8 +9,10 @@ object Money {
     private val BRAZIL = Locale.forLanguageTag( "pt-BR" )
 
     /**
-     * Reads "10", "10.5", "10,50" or "1.234,56". Returns null when it is not a number.
-     * The result is rounded to cents.
+     * Reads "10", "10.5", "10,50" or "1.234,56" and rounds the result to cents.
+     *
+     * @param text amount as typed by the user
+     * @return the amount, or null when it is not a number
      */
     fun parse(text: String): Double? {
         val clean = text.trim().replace( " ", "" )
@@ -24,6 +26,11 @@ object Money {
         return Math.round( value * 100 ) / 100.0
     }
 
-    /** 45.0 -> "R$ 45,00" */
+    /**
+     * Formats an amount in reais, for example 45.0 -> "R$ 45,00".
+     *
+     * @param value amount in reais
+     * @return text ready to show on screen
+     */
     fun format(value: Double): String = NumberFormat.getCurrencyInstance( BRAZIL ).format( value )
 }

@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import androidx.core.database.sqlite.transaction
 import br.edu.utfpr.bill_splitter_mvp.model.Expense
 import br.edu.utfpr.bill_splitter_mvp.model.Person
 
@@ -13,10 +14,18 @@ import br.edu.utfpr.bill_splitter_mvp.model.Person
  * - todasAsPessoas   : name history (autocomplete suggestions)
  * - pessoaParaRatear : only the people taking part in the split
  * - Despesas         : launched expenses
+ *
+ * @param context used to open the database file
+ * @param databaseName database file name; the tests pass a temporary one
  */
 class DatabaseHandler internal constructor(context: Context, databaseName: String = DATABASE_NAME) :
     SQLiteOpenHelper(context, databaseName, null, DATABASE_VERSION) {
 
+    /**
+     * Creates the three tables the first time the database is opened.
+     *
+     * @param db the database being created
+     */
     override fun onCreate(db: SQLiteDatabase?) {
         db?.execSQL("CREATE TABLE IF NOT EXISTS $TABLE_ALL_PEOPLE " +
                 "(_id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)")
@@ -26,8 +35,14 @@ class DatabaseHandler internal constructor(context: Context, databaseName: Strin
                 "(_id INTEGER PRIMARY KEY AUTOINCREMENT, amount REAL, shared INTEGER, payer TEXT, description TEXT)")
     }
 
+    /**
+     * Updates an old database keeping the saved data: only adds what the new version needs.
+     *
+     * @param db the database being upgraded
+     * @param oldVersion version found on the device
+     * @param newVersion version the app needs
+     */
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
-        // keeps the saved data: only adds what the new version needs
         if (oldVersion < 2) {
             db?.execSQL("ALTER TABLE $TABLE_EXPENSES ADD COLUMN description TEXT")   // v2: expense description
         }
@@ -36,8 +51,10 @@ class DatabaseHandler internal constructor(context: Context, databaseName: Strin
     // ---------------------------------------------------------------- people
 
     /**
-     * Saves the name in the history table and in the split table.
-     * @return false if the name is empty or the person is already in the split.
+     * Saves the name in the history table and in the split table, both or none (one transaction).
+     *
+     * @param name name typed by the user (spaces at the ends are removed)
+     * @return false if the name is empty or the person is already in the split, true if saved
      */
     fun registerPerson(name: String): Boolean {
         val cleanName = name.trim()
@@ -45,24 +62,48 @@ class DatabaseHandler internal constructor(context: Context, databaseName: Strin
 
         val v = ContentValues()
         v.put("name", cleanName)
-        if (!nameExists(TABLE_ALL_PEOPLE, cleanName)) {
-            writableDatabase.insert(TABLE_ALL_PEOPLE, null, v)
+
+        writableDatabase.transaction {
+            if (!nameExists(TABLE_ALL_PEOPLE, cleanName)) {
+                insert(TABLE_ALL_PEOPLE, null, v)
+            }
+            insert(TABLE_PARTICIPANTS, null, v)
         }
-        writableDatabase.insert(TABLE_PARTICIPANTS, null, v)
         return true
     }
 
+    /**
+     * Tells whether the name is already in the table, ignoring upper and lower case.
+     *
+     * @param table table to look in
+     * @param name name to look for
+     * @return true if the name was found
+     */
     private fun nameExists(table: String, name: String): Boolean {
         val c = writableDatabase.query(table, null, "name = ? COLLATE NOCASE", arrayOf(name), null, null, null)
         return c.use { it.moveToNext() }
     }
 
-    /** Whole history (autocomplete suggestions). */
+    /**
+     * Whole name history, used as autocomplete suggestions.
+     *
+     * @return people sorted by name, ignoring case
+     */
     fun getAllPeople(): MutableList<Person> = listPeople(TABLE_ALL_PEOPLE)
 
-    /** Only the people in the split (Spinner and split screen). */
+    /**
+     * Only the people taking part in the split (Spinner and split screen).
+     *
+     * @return people sorted by name, ignoring case
+     */
     fun getSplitParticipants(): MutableList<Person> = listPeople(TABLE_PARTICIPANTS)
 
+    /**
+     * Reads every person of a people table.
+     *
+     * @param table [TABLE_ALL_PEOPLE] or [TABLE_PARTICIPANTS]
+     * @return people sorted by name, ignoring case
+     */
     private fun listPeople(table: String): MutableList<Person> {
         val people = mutableListOf<Person>()
         writableDatabase.query(table, null, null, null, null, null, "name COLLATE NOCASE").use { c ->
@@ -75,7 +116,11 @@ class DatabaseHandler internal constructor(context: Context, databaseName: Strin
 
     // -------------------------------------------------------------- expenses
 
-    /** A shared expense is saved without a payer; a blank description is saved as null. */
+    /**
+     * Saves an expense. A shared expense is saved without a payer and a blank description is saved as null.
+     *
+     * @param e expense to save
+     */
     fun insertExpense(e: Expense) {
         val v = ContentValues()
         v.put("amount", e.amount)
@@ -86,6 +131,11 @@ class DatabaseHandler internal constructor(context: Context, databaseName: Strin
         writableDatabase.insert(TABLE_EXPENSES, null, v)
     }
 
+    /**
+     * Reads every launched expense.
+     *
+     * @return expenses in the order they were added
+     */
     fun getExpenses(): MutableList<Expense> {
         val expenses = mutableListOf<Expense>()
         writableDatabase.query(TABLE_EXPENSES, null, null, null, null, null, null).use { c ->
@@ -106,7 +156,9 @@ class DatabaseHandler internal constructor(context: Context, databaseName: Strin
 
     // ------------------------------------------------------------ new bill
 
-    /** Clears participants and expenses. The name history is kept. */
+    /**
+     * Clears the participants and the expenses to start a new bill. The name history is kept.
+     */
     fun clearBill() {
         writableDatabase.delete(TABLE_EXPENSES, null, null)
         writableDatabase.delete(TABLE_PARTICIPANTS, null, null)
@@ -130,6 +182,12 @@ class DatabaseHandler internal constructor(context: Context, databaseName: Strin
         @Volatile
         private var instance: DatabaseHandler? = null
 
+        /**
+         * Single instance of the handler (Singleton), created on first use.
+         *
+         * @param context any context; the application context is what is kept
+         * @return the shared [DatabaseHandler]
+         */
         fun getInstance(context: Context): DatabaseHandler =
             instance ?: synchronized(this) {
                 instance ?: DatabaseHandler(context.applicationContext).also { instance = it }

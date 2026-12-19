@@ -1,6 +1,12 @@
 package br.edu.utfpr.bill_splitter_mvp.model
 
-/** How much one person has to pay; [individual] is the part that comes from the person's own expenses. */
+/**
+ * How much one person has to pay.
+ *
+ * @property name person name
+ * @property amount total the person pays, in reais
+ * @property individual part of [amount] that comes from the person's own expenses
+ */
 data class Share(val name: String, val amount: Double, val individual: Double = 0.0)
 
 /**
@@ -12,9 +18,11 @@ data class Share(val name: String, val amount: Double, val individual: Double = 
 object BillSplitter {
 
     /**
-     * One [Share] per participant, in the same order of [participants].
-     * If a payer is not among the participants, it is added at the end (no money is lost).
-     * Without participants there is nobody to charge: the result is empty.
+     * Calculates how much each person pays. If a payer is not among the participants, it is added at the end (no money is lost).
+     *
+     * @param participants people taking part in the split
+     * @param expenses all the launched expenses
+     * @return one [Share] per participant in the same order of [participants]; empty if there are no participants
      */
     fun split(participants: List<Person>, expenses: List<Expense>): List<Share> {
         if ( participants.isEmpty() ) return emptyList()
@@ -53,14 +61,36 @@ object BillSplitter {
         return cents.map { ( k, value ) -> Share( names.getValue( k ), value / 100.0, ( individualCents[ k ] ?: 0L ) / 100.0 ) }
     }
 
-    /** Sum of the shared expenses only. */
+    /**
+     * Sum of the shared expenses only.
+     *
+     * @param expenses all the launched expenses
+     * @return total of the shared expenses
+     */
     fun sharedTotal(expenses: List<Expense>): Double =
         expenses.filter { it.shared }.sumOf { toCents( it.amount ) } / 100.0
 
-    /** Sum of all the expenses. */
+    /**
+     * Sum of all the expenses.
+     *
+     * @param expenses all the launched expenses
+     * @return total of the bill
+     */
     fun total(expenses: List<Expense>): Double = expenses.sumOf { toCents( it.amount ) } / 100.0
 
+    /**
+     * Name used to compare people, ignoring case and spaces at the ends.
+     *
+     * @param name person name
+     * @return normalized name
+     */
     private fun key(name: String) = name.trim().lowercase()
 
+    /**
+     * Converts reais to cents, rounding to the nearest cent.
+     *
+     * @param amount value in reais
+     * @return value in cents
+     */
     private fun toCents(amount: Double): Long = Math.round( amount * 100 )
 }
